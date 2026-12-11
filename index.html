@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QRify — Instant QR Code Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>QR<span>ify</span></h1>
+      <p>Turn any link or text into a custom QR code instantly.</p>
+    </header>
+
+    <section class="controls">
+      <div class="input-group">
+        <input
+          type="text"
+          id="qr-input"
+          placeholder="Enter URL or text (e.g., https://github.com)"
+          autocomplete="off"
+        />
+        <button id="generate-btn">Generate</button>
+      </div>
+
+      <div class="options">
+        <label>
+          <span>Color</span>
+          <input type="color" id="qr-dark" value="#0f172a" />
+        </label>
+        <label>
+          <span>Background</span>
+          <input type="color" id="qr-light" value="#ffffff" />
+        </label>
+        <label>
+          <span>Size</span>
+          <select id="qr-size">
+            <option value="200">200 × 200</option>
+            <option value="256" selected>256 × 256</option>
+            <option value="320">320 × 320</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="preview-card">
+      <div id="qr-container" class="qr-box">
+        <span class="placeholder">Your QR code will appear here</span>
+      </div>
+      <div class="actions">
+        <button id="download-btn" disabled>Download PNG</button>
+        <button id="clear-btn" class="secondary" disabled>Clear</button>
+      </div>
+    </section>
+
+    <section class="history-section" id="history-section" hidden>
+      <h2>Recent</h2>
+      <ul id="history-list"></ul>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
